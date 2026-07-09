@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "X8RGFG7MJ2.com.seava.tenant.app2026",
+        "paths": ["/chalet/*"]
+      }
+    ]
+  }
+}

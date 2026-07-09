@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Seava</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(180deg, #386abe, #4470b3);
+    color: #fff;
+    text-align: center;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  .card { max-width: 360px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { font-size: 15px; opacity: 0.85; margin: 0 0 24px; line-height: 1.6; }
+  a.btn {
+    display: inline-block;
+    background: #fff;
+    color: #386abe;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Seava</h1>
+    <p id="msg">التطبيق مش متثبت على جهازك، حمّله عشان تكمل.</p>
+    <a class="btn" id="cta" href="https://play.google.com/store/apps/details?id=com.seava.tenant.app2026">
+      حمّل التطبيق
+    </a>
+  </div>
+  <script>
+    var ua = navigator.userAgent || "";
+    var isAndroid = /Android/i.test(ua);
+    var isiOS = /iPhone|iPad|iPod/i.test(ua);
+    var playStoreUrl = "https://play.google.com/store/apps/details?id=com.seava.tenant.app2026";
+
+    if (isAndroid) {
+      // Give the OS a brief chance to hand off to the app (App Links) before
+      // falling back here — if we've rendered at all, the app didn't open it.
+      window.location.replace(playStoreUrl);
+    } else if (isiOS) {
+      document.getElementById("msg").textContent =
+        "تطبيق Seava لسه مش متاح على iOS دلوقتي.";
+      document.getElementById("cta").style.display = "none";
+    }
+  </script>
+</body>
+</html>
