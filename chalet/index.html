@@ -48,14 +48,29 @@
     var isiOS = /iPhone|iPad|iPod/i.test(ua);
     var playStoreUrl = "https://play.google.com/store/apps/details?id=com.seava.tenant.app2026";
 
-    if (isAndroid) {
-      // Give the OS a brief chance to hand off to the app (App Links) before
-      // falling back here — if we've rendered at all, the app didn't open it.
-      window.location.replace(playStoreUrl);
-    } else if (isiOS) {
-      document.getElementById("msg").textContent =
-        "تطبيق Seava لسه مش متاح على iOS دلوقتي.";
-      document.getElementById("cta").style.display = "none";
+    // Extract the chalet id from /chalet/{id}
+    var match = window.location.pathname.match(/\/chalet\/([^/]+)/);
+    var chaletId = match ? match[1] : "";
+    var customSchemeUrl = "seava://chalet/" + chaletId;
+
+    if (isAndroid || isiOS) {
+      // Try the custom scheme first — if the app is installed, this opens it
+      // directly with no server-side verification needed. If nothing happens
+      // within the timeout (app not installed, or scheme unhandled), fall
+      // back to the store. If the app DID open, the page gets backgrounded
+      // and this timeout callback is skipped by the visibility check.
+      window.location.href = customSchemeUrl;
+
+      setTimeout(function () {
+        if (document.hidden || document.visibilityState === "hidden") return;
+        if (isAndroid) {
+          window.location.replace(playStoreUrl);
+        } else {
+          document.getElementById("msg").textContent =
+            "تطبيق Seava لسه مش متاح على iOS دلوقتي.";
+          document.getElementById("cta").style.display = "none";
+        }
+      }, 1500);
     }
   </script>
 </body>
